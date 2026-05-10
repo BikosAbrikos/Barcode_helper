@@ -40,6 +40,8 @@ export default function BarcodeScanner({ onScanSuccess }: BarcodeScannerProps) {
     });
     scannerRef.current = scanner;
 
+    let started = false;
+
     scanner
       .start(
         { facingMode: "environment" },
@@ -50,14 +52,17 @@ export default function BarcodeScanner({ onScanSuccess }: BarcodeScannerProps) {
         handleScan,
         () => {}
       )
+      .then(() => {
+        started = true;
+      })
       .catch((err: Error) => {
         setCameraError(err.message || "Camera not available");
       });
 
     return () => {
-      scanner
-        .stop()
-        .catch(() => {});
+      if (started) {
+        scanner.stop().catch(() => {});
+      }
     };
   }, [handleScan]);
 
