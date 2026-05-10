@@ -3,8 +3,10 @@
 import { Verdict } from "@/types/analysis";
 
 const VERDICT_CONFIG: Record<Verdict, { bg: string; text: string; icon: string }> = {
-  Safe: { bg: "bg-green-100 border-green-300", text: "text-green-800", icon: "✓" },
-  Moderate: { bg: "bg-amber-100 border-amber-300", text: "text-amber-800", icon: "⚠" },
+  Excellent: { bg: "bg-green-100 border-green-300", text: "text-green-800", icon: "★" },
+  Good: { bg: "bg-lime-100 border-lime-300", text: "text-lime-800", icon: "✓" },
+  Moderate: { bg: "bg-amber-100 border-amber-300", text: "text-amber-800", icon: "~" },
+  Poor: { bg: "bg-orange-100 border-orange-300", text: "text-orange-800", icon: "⚠" },
   Avoid: { bg: "bg-red-100 border-red-300", text: "text-red-800", icon: "✗" },
 };
 
